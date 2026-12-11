@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.esepibe.dmzgodritualmastered.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "dmzgodritualmastered.refmap.json",
+  "mixins": [
+    "FormConfigMixin",
+    "GodRitualHelperMixin",
+    "GodRitualServiceMixin",
+    "StatsDataMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

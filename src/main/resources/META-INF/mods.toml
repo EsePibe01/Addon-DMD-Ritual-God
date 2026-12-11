@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="dmzgodritualmastered"
+version="${mod_version}"
+displayName="${mod_name}"
+description='''
+Addon para Dragon Mine Z: parpadeo lento al inicio y constante despues entre SSJ God y SSJ Dominado al expirar el ritual; al terminar deja en SSJ Dominado con 15% de probabilidad de conservar el poder divino (incluido RES) durante 5 minutos con outline dorado y leve rojizo.
+'''
+
+[[dependencies.dmzgodritualmastered]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.dmzgodritualmastered]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.dmzgodritualmastered]]
+    modId="dragonminez"
+    mandatory=true
+    versionRange="[2.2.0,)"
+    ordering="AFTER"
+    side="BOTH"

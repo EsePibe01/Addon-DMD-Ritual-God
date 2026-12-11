@@ -1,0 +1,92 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    id 'org.spongepowered.mixin' version '0.7.+'
+}
+
+version = '1.2.1'
+group = 'com.esepibe.dmzgodritualmastered'
+
+base {
+    archivesName = 'DMZ-GodsCrimsonRadiance'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+
+            mods {
+                dmzgodritualmastered {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        client {
+            property 'forge.enabledGameTestNamespaces', 'dmzgodritualmastered'
+        }
+
+        server {
+            property 'forge.enabledGameTestNamespaces', 'dmzgodritualmastered'
+            args '--nogui'
+        }
+    }
+}
+
+mixin {
+    add sourceSets.main, 'dmzgodritualmastered.refmap.json'
+    config 'dmzgodritualmastered.mixins.json'
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'SpongePowered'
+        url = 'https://repo.spongepowered.org/repository/maven-public/'
+    }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
+    implementation fg.deobf(fileTree(dir: 'libs', include: ['*.jar']))
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [
+            minecraft_version   : '1.20.1',
+            forge_version       : '47.3.0',
+            mod_id              : 'dmzgodritualmastered',
+            mod_name            : "DMZ: God's Crimson Radiance",
+            mod_version         : version
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+                'Specification-Title'     : 'dmzgodritualmastered',
+                'Specification-Vendor'    : 'EsePibe',
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : 'EsePibe',
+                'MixinConfigs'            : 'dmzgodritualmastered.mixins.json'
+        ])
+    }
+    finalizedBy 'reobfJar'
+}

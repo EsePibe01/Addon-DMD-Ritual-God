@@ -1,0 +1,1 @@
+Copia aqui el archivo .jar de Dragon Mine Z desde tu carpeta mods/ antes de ejecutar gradlew build.
